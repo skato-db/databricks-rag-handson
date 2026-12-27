@@ -63,8 +63,6 @@ flowchart LR
 2. 右上の「作成」→「Git フォルダー」をクリックする
 3. 「Git リポジトリの URL」に `https://github.com/skato-db/databricks-rag-handson.git` を入力し、Git プロバイダー（GitHub）とフォルダー名を確かめて「Git フォルダーを作成」をクリックする
 
-> このリポジトリは private である。取り込むには、リポジトリへのアクセス権と、ワークスペースの Git 資格情報（「設定」→「リンクされたアカウント」で GitHub を連携）が必要である。
-
 取り込んだフォルダーの中で、ノートブックを番号の順に開く。各ノートブックの上部の widget でカタログ名などを自分の環境に合わせ、上のセルから順に実行する。
 
 ## 実行順
@@ -72,7 +70,7 @@ flowchart LR
 0. （代表者だけ）`00-0_代表者_共通エンドポイントの作成` — ハンズオンの10分以上前に実行し、エンドポイントの名前を参加者に伝える
 1. `00_データ準備` — widget の `CATALOG_NAME` を使うカタログにする。`SCHEMA_NAME` は自動で自分用の名前になる
 2. `1-1_Scratch_...` — 00 と同じカタログ・スキーマを指定し、`AI_SEARCH_ENDPOINT` に代表者から伝えられた名前を入れる
-3. `1-2_Scratch_...` — `AGENT_NAME` は参加者ごとに重ならない名前にする。デプロイは Web Terminal で行う
+3. `1-2_Scratch_...` — `AGENT_NAME` は参加者ごとに重ならない名前にする。デプロイは Web Terminal で行う。Web Terminal が使えないときは、1-2-6 の「Web Terminal が使えないとき」に従う（管理者に有効にしてもらうか、ローカル PC から実行する）
 4. `2_Managed_...` — 画面の操作でGenie Agent を作る
 5. （任意）`3_切り替えアプリのデプロイ` — 1-2 と 2 で作ったエージェントを切り替えて比べるアプリを、画面の操作でデプロイする
 
@@ -99,7 +97,7 @@ flowchart LR
 | 対象 | 消し方 |
 |---|---|
 | 切り替えアプリ | Databricks Apps でアプリを開き、「⋮」→「Delete」 |
-| Scratch のエージェント | Web Terminal で `agentbricks deployments delete agent-bricks-<AGENT_NAME> --delete-source` |
+| Scratch のエージェント | Web Terminal で `agentbricks deployments delete agent-bricks-<AGENT_NAME> --delete-source`。ローカル PC からデプロイした場合は `agentbricks --profile <名前> deployments delete agent-bricks-<AGENT_NAME> --delete-source` |
 | Genie Agent | Genie の一覧で該当の Genie Agent を削除する |
 | MLflow エクスペリメント | 「エクスペリメント」で `rag-handson-agent` を削除する |
 | 自分のスキーマ（テーブル・ボリューム・索引） | 中身を確かめてから `DROP SCHEMA <カタログ>.<自分のスキーマ> CASCADE`。索引もスキーマと一緒に消える |
